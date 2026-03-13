@@ -25,6 +25,16 @@ function TodoList () {
     //    newTodos.splice(index , 1);
        setTodos(todos.filter(todo=> todo.id !== id));
     }
+    const handleEdit = (id) => {
+    const newText = prompt('Edit todo:', todos.find(t => t.id === id).text);
+    if (newText && newText.trim()) {
+        setTodos(todos.map(todo => 
+            todo.id === id ? {...todo, text: newText} : todo
+        ));
+    }
+};
+
+
   return (
     <div className="todo-container">
       <form onSubmit={(e) => e.preventDefault()}>
@@ -43,7 +53,9 @@ function TodoList () {
         { todos.map ((todo ) =>(
           <li key={todo.id}>
             {todo.text}
-          <button onClick={() =>handleDelete(todo.id)}>Delete</button>
+          
+         <button onClick={() => handleEdit(todo.id)}>Edit</button>
+         <button onClick={() =>handleDelete(todo.id)}>Delete</button>
          </li>
         ))}
       </ul>
